@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcommPulse — How to Launch It (No Coding Experience Needed)</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #080808;
+      color: #D0D0D0;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+
+    .container { max-width: 740px; margin: 0 auto; }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 48px 0 56px;
+      border-bottom: 1px solid #141414;
+      margin-bottom: 48px;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .logo-icon {
+      width: 36px; height: 36px; background: #FF4444;
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; font-size: 18px;
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 22px; color: #F0F0F0; letter-spacing: -0.02em;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 32px; color: #F0F0F0; line-height: 1.2;
+      margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 15px; color: #555; max-width: 480px; margin: 0 auto 24px;
+    }
+    .time-badge {
+      display: inline-block;
+      background: #FF440010; border: 1px solid #FF444030;
+      color: #FF6666; font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px; letter-spacing: 0.08em;
+      padding: 5px 14px; border-radius: 20px;
+    }
+
+    /* Progress nav */
+    .phase-nav {
+      display: flex; gap: 4px; margin-bottom: 48px;
+      background: #0A0A0A; border: 1px solid #141414;
+      border-radius: 10px; padding: 6px;
+    }
+    .phase-pill {
+      flex: 1; text-align: center; padding: 8px 6px;
+      border-radius: 7px; font-size: 11px; font-weight: 600;
+      font-family: 'IBM Plex Mono', monospace; color: #333;
+      cursor: default; letter-spacing: 0.04em;
+      transition: all 0.2s;
+    }
+    .phase-pill.done { background: #00CC6615; color: #00CC66; border: 1px solid #00CC6625; }
+    .phase-pill.active { background: #FF444015; color: #FF6666; border: 1px solid #FF444030; }
+
+    /* Phase block */
+    .phase {
+      margin-bottom: 56px;
+    }
+    .phase-header {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 28px;
+    }
+    .phase-number {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px;
+    }
+    .phase-number.red { background: #FF440015; color: #FF4444; border: 1px solid #FF444030; }
+    .phase-number.orange { background: #FF8C0015; color: #FF8C00; border: 1px solid #FF8C0030; }
+    .phase-number.blue { background: #00BFFF15; color: #00BFFF; border: 1px solid #00BFFF30; }
+    .phase-number.green { background: #00CC6615; color: #00CC66; border: 1px solid #00CC6630; }
+    .phase-number.purple { background: #A855F715; color: #A855F7; border: 1px solid #A855F730; }
+    .phase-number.yellow { background: #FFD60015; color: #FFD600; border: 1px solid #FFD60030; }
+    .phase-number.teal { background: #14B8A615; color: #14B8A6; border: 1px solid #14B8A630; }
+
+    .phase-title {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 20px; color: #F0F0F0; line-height: 1.2; margin-bottom: 4px;
+    }
+    .phase-subtitle { font-size: 13px; color: #444; }
+
+    /* Step card */
+    .step {
+      background: #0A0A0A; border: 1px solid #141414;
+      border-radius: 10px; padding: 20px 22px;
+      margin-bottom: 10px; position: relative;
+    }
+    .step-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      color: #2A2A2A; letter-spacing: 0.1em; margin-bottom: 6px;
+    }
+    .step h3 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 15px; color: #D8D8D8; margin-bottom: 8px;
+    }
+    .step p { font-size: 13px; color: #666; line-height: 1.7; }
+    .step p + p { margin-top: 8px; }
+
+    /* Action box — what the user actually does */
+    .action {
+      background: #060606; border: 1px solid #1E1E1E;
+      border-radius: 7px; padding: 14px 16px; margin-top: 14px;
+    }
+    .action-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+      color: #333; letter-spacing: 0.12em; margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .action p { font-size: 13px; color: #777; line-height: 1.7; margin: 0; }
+
+    /* Code / copy box */
+    .code-box {
+      background: #040404; border: 1px solid #1A1A1A;
+      border-radius: 7px; padding: 12px 16px; margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+      color: #888; line-height: 1.7; overflow-x: auto;
+      position: relative;
+    }
+    .code-box .comment { color: #2E2E2E; }
+    .code-box .highlight { color: #FF6666; }
+
+    /* Link button */
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #111; border: 1px solid #1E1E1E;
+      border-radius: 6px; padding: 7px 14px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      color: #555; text-decoration: none; margin-top: 10px;
+      transition: all 0.15s;
+    }
+    .link-btn:hover { border-color: #333; color: #888; }
+    .link-btn.primary {
+      background: #FF4444; border-color: #FF4444; color: #FFF;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+      padding: 9px 18px; border-radius: 7px; letter-spacing: -0.01em;
+    }
+    .link-btn.primary:hover { background: #FF2222; border-color: #FF2222; }
+
+    /* Info callout */
+    .callout {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #0C0C0C; border: 1px solid #1A1A1A;
+      border-radius: 8px; padding: 14px 16px; margin-top: 12px;
+    }
+    .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .callout p { font-size: 12px; color: #555; line-height: 1.7; margin: 0; }
+    .callout.warn { border-color: #FF8C0025; }
+    .callout.warn p { color: #666; }
+    .callout.tip { border-color: #00CC6620; }
+    .callout.tip p { color: #555; }
+
+    /* Screenshot placeholder */
+    .screenshot {
+      background: #0A0A0A; border: 1px dashed #1E1E1E;
+      border-radius: 8px; padding: 32px 20px; text-align: center;
+      margin-top: 12px; color: #2A2A2A;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    }
+
+    /* Section divider */
+    hr { border: none; border-top: 1px solid #0F0F0F; margin: 48px 0; }
+
+    /* Costs table */
+    .costs {
+      width: 100%; border-collapse: collapse; margin-top: 12px;
+      font-size: 13px;
+    }
+    .costs th {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      color: #333; letter-spacing: 0.1em; text-align: left;
+      padding: 8px 14px; border-bottom: 1px solid #141414;
+    }
+    .costs td {
+      padding: 10px 14px; border-bottom: 1px solid #0D0D0D;
+      color: #666;
+    }
+    .costs td:first-child { color: #888; font-weight: 500; }
+    .costs .free { color: #00CC66; }
+    .costs .paid { color: #FF8C00; }
+
+    /* Checklist */
+    .checklist { list-style: none; margin-top: 16px; }
+    .checklist li {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 8px 0; border-bottom: 1px solid #0D0D0D;
+      font-size: 13px; color: #666;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check {
+      width: 18px; height: 18px; border: 1.5px solid #222;
+      border-radius: 4px; flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* Final success */
+    .success-box {
+      background: #00CC6608; border: 1px solid #00CC6625;
+      border-radius: 12px; padding: 32px; text-align: center;
+      margin-top: 48px;
+    }
+    .success-box h2 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 22px; color: #F0F0F0; margin-bottom: 8px;
+    }
+    .success-box p { font-size: 14px; color: #555; margin-bottom: 20px; }
+
+    strong { color: #999; font-weight: 600; }
+    a { color: #FF6666; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">EcommPulse</span>
+    </div>
+    <h1>How to get this live —<br>step by step</h1>
+    <p>No coding experience needed. You'll be done in about an hour. We'll set up four free (or cheap) accounts and connect them together.</p>
+    <span class="time-badge">⏱ ESTIMATED TIME: 45–60 MINUTES</span>
+  </div>
+
+  <!-- Nav -->
+  <div class="phase-nav">
+    <div class="phase-pill active">1 · FILES</div>
+    <div class="phase-pill active">2 · GITHUB</div>
+    <div class="phase-pill active">3 · VERCEL</div>
+    <div class="phase-pill active">4 · STORAGE</div>
+    <div class="phase-pill active">5 · EMAIL</div>
+    <div class="phase-pill active">6 · AI KEY</div>
+    <div class="phase-pill active">7 · LAUNCH</div>
+  </div>
+
+  <!-- BEFORE YOU START -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number red">0</div>
+      <div>
+        <div class="phase-title">Before you start — what you're building</div>
+        <div class="phase-subtitle">Quick explainer so nothing surprises you</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>What these files actually do</h3>
+      <p>Think of it like hiring four people for one job:</p>
+      <p><strong>Vercel</strong> is the office — it runs your website and automatically checks platforms every 15 minutes, 24/7, even when your laptop is off.</p>
+      <p><strong>Vercel KV</strong> is the filing cabinet — it remembers scan results, who subscribed, and which alerts have already been sent.</p>
+      <p><strong>Resend</strong> is the postman — it sends the alert emails when something breaks.</p>
+      <p><strong>Anthropic</strong> is the analyst — it's the AI brain that actually reads the status pages and community forums and decides what's an incident.</p>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <p>You don't need to understand the code. You just need to create accounts on these four services, copy some keys, and paste them in one place. That's genuinely it.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>What you'll need</h3>
+      <p>A computer with internet access. That's it. All software installs happen in the browser or by running one command.</p>
+      <div class="callout warn">
+        <span class="callout-icon">💳</span>
+        <p>You'll need a credit card for Vercel Pro ($20/mo) — required for the 15-minute auto-scan. Everything else has a free tier. Total cost to run this is roughly <strong>$50–80/month</strong> depending on how many scans you run and emails you send.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 1 — FILES -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number red">1</div>
+      <div>
+        <div class="phase-title">Get the files onto your computer</div>
+        <div class="phase-subtitle">About 5 minutes</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 1.1</div>
+      <h3>Download the project files</h3>
+      <p>All the code files you received (the ones ending in <strong>.js</strong>, <strong>.json</strong>, etc.) need to live together in one folder on your computer.</p>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>Create a new folder on your Desktop called <strong>ecommpulse</strong>. Put all the downloaded files inside it, keeping the same folder structure (the <strong>api</strong> folder, the <strong>lib</strong> folder, etc. all stay as sub-folders).</p>
+      </div>
+      <div class="callout tip">
+        <span class="callout-icon">📁</span>
+        <p>Your folder should look like this when done:<br><br>
+        ecommpulse/<br>
+        &nbsp;&nbsp;api/cron/scan.js<br>
+        &nbsp;&nbsp;api/subscribe.js<br>
+        &nbsp;&nbsp;api/scan.js<br>
+        &nbsp;&nbsp;lib/scanner.js<br>
+        &nbsp;&nbsp;lib/store.js<br>
+        &nbsp;&nbsp;lib/email.js<br>
+        &nbsp;&nbsp;vercel.json<br>
+        &nbsp;&nbsp;package.json<br>
+        &nbsp;&nbsp;.env.example
+        </p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 1.2</div>
+      <h3>Install Node.js (the engine that runs the code)</h3>
+      <p>Node.js is free software that runs JavaScript code on your computer. You only install this once ever.</p>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>Go to <strong>nodejs.org</strong>, click the big green button that says <strong>"LTS — Recommended For Most Users"</strong>, download the installer, and run it. Click Next → Next → Install. Done.</p>
+      </div>
+      <a class="link-btn" href="https://nodejs.org" target="_blank">↗ nodejs.org</a>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 1.3</div>
+      <h3>Open Terminal (the black window)</h3>
+      <p>Terminal lets you type commands to your computer. It sounds scary — it isn't. You'll only use it to paste the exact commands written here.</p>
+      <div class="action">
+        <div class="action-label">HOW TO OPEN IT</div>
+        <p>
+          <strong>Mac:</strong> Press <strong>Cmd + Space</strong>, type <strong>Terminal</strong>, press Enter.<br>
+          <strong>Windows:</strong> Press <strong>Windows key</strong>, type <strong>PowerShell</strong>, press Enter.
+        </p>
+      </div>
+      <div class="action">
+        <div class="action-label">NAVIGATE TO YOUR FOLDER</div>
+        <p>Type this and press Enter (replace "YourUsername" with your actual Mac/Windows username):</p>
+      </div>
+      <div class="code-box">
+        <span class="comment"># Mac</span><br>
+        cd ~/Desktop/ecommpulse<br><br>
+        <span class="comment"># Windows</span><br>
+        cd C:\Users\YourUsername\Desktop\ecommpulse
+      </div>
+      <div class="callout tip">
+        <span class="callout-icon">✅</span>
+        <p>You'll know it worked when the line in Terminal ends with <strong>ecommpulse</strong> before the cursor.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 1.4</div>
+      <h3>Install the project's dependencies</h3>
+      <p>The code relies on some helper libraries. This command downloads them all automatically.</p>
+      <div class="action">
+        <div class="action-label">PASTE THIS INTO TERMINAL AND PRESS ENTER</div>
+      </div>
+      <div class="code-box">npm install</div>
+      <p style="margin-top: 12px; font-size: 13px; color: #555;">You'll see a lot of text scroll by. Wait until it stops and you see the cursor again. Takes 1–2 minutes.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 2 — GITHUB -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number orange">2</div>
+      <div>
+        <div class="phase-title">Put the files on GitHub</div>
+        <div class="phase-subtitle">GitHub is where the code lives online — Vercel pulls from it. About 10 minutes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 2.1</div>
+      <h3>Create a free GitHub account</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>Go to <strong>github.com</strong>, click <strong>Sign up</strong>, and create a free account. Remember your username.</p>
+      </div>
+      <a class="link-btn" href="https://github.com/signup" target="_blank">↗ github.com/signup</a>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 2.2</div>
+      <h3>Create a new repository (a project folder online)</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. Once logged into GitHub, click the <strong>+</strong> in the top right → <strong>New repository</strong><br>
+          2. Name it <strong>ecommpulse</strong><br>
+          3. Set it to <strong>Private</strong><br>
+          4. Do NOT tick any of the initialise checkboxes<br>
+          5. Click <strong>Create repository</strong>
+        </p>
+      </div>
+      <p style="margin-top:12px; font-size:13px; color:#444;">GitHub will show you a page with setup instructions — ignore those, follow the steps below instead.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 2.3</div>
+      <h3>Push your files up to GitHub</h3>
+      <p>Copy and paste these commands into Terminal one at a time, pressing Enter after each. Replace <strong>YOUR_GITHUB_USERNAME</strong> with your actual GitHub username.</p>
+      <div class="code-box">
+        git init<br>
+        git add .<br>
+        git commit -m "initial commit"<br>
+        git branch -M main<br>
+        git remote add origin https://github.com/<span class="highlight">YOUR_GITHUB_USERNAME</span>/ecommpulse.git<br>
+        git push -u origin main
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">🔐</span>
+        <p>The last command will ask for your GitHub username and password. For the password, GitHub no longer accepts your actual password — you need a <strong>Personal Access Token</strong>. Go to <strong>github.com → Settings → Developer Settings → Personal access tokens → Tokens (classic) → Generate new token</strong>. Tick the <strong>repo</strong> checkbox, click Generate, and copy the token. Use that as your "password" in Terminal.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 3 — VERCEL -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number blue">3</div>
+      <div>
+        <div class="phase-title">Deploy on Vercel</div>
+        <div class="phase-subtitle">This is the hosting — where your site actually lives. About 10 minutes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 3.1</div>
+      <h3>Create a Vercel account</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>Go to <strong>vercel.com</strong> and click <strong>Sign Up</strong>. Choose <strong>Continue with GitHub</strong> — this links them automatically.</p>
+      </div>
+      <a class="link-btn" href="https://vercel.com/signup" target="_blank">↗ vercel.com/signup</a>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 3.2</div>
+      <h3>Upgrade to Vercel Pro</h3>
+      <p>The free Hobby plan only allows 1 cron job per day. You need Pro for the 15-minute scans.</p>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>In Vercel dashboard, click your profile icon (top right) → <strong>Settings</strong> → <strong>Billing</strong> → <strong>Upgrade to Pro</strong> ($20/month).</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 3.3</div>
+      <h3>Import your project</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. In Vercel dashboard, click <strong>Add New → Project</strong><br>
+          2. You'll see your GitHub repositories listed. Find <strong>ecommpulse</strong> and click <strong>Import</strong><br>
+          3. Under <strong>Framework Preset</strong>, select <strong>Next.js</strong> from the dropdown<br>
+          4. Leave everything else as default<br>
+          5. Click <strong>Deploy</strong>
+        </p>
+      </div>
+      <p style="margin-top:12px; font-size:13px; color:#444;">It'll take about 60 seconds to deploy. When it's done you'll see a confetti animation and a URL like <strong>ecommpulse.vercel.app</strong> — copy that URL, you'll need it later.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 4 — STORAGE -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number green">4</div>
+      <div>
+        <div class="phase-title">Add storage (the filing cabinet)</div>
+        <div class="phase-subtitle">Vercel KV stores scan results and subscriber emails. About 5 minutes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 4.1</div>
+      <h3>Create a KV database</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. In your Vercel project dashboard, click the <strong>Storage</strong> tab at the top<br>
+          2. Click <strong>Create Database</strong><br>
+          3. Select <strong>KV</strong><br>
+          4. Name it <strong>ecommpulse-kv</strong><br>
+          5. Choose a region close to you (e.g. US East, EU West)<br>
+          6. Click <strong>Create</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 4.2</div>
+      <h3>Connect it to your project</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. After creating the KV database, you'll see a <strong>Connect Project</strong> button<br>
+          2. Select your <strong>ecommpulse</strong> project<br>
+          3. Click <strong>Connect</strong>
+        </p>
+      </div>
+      <div class="callout tip">
+        <span class="callout-icon">✅</span>
+        <p>Vercel automatically adds all the KV connection details to your project's environment variables. You don't need to copy anything — it happens automatically.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 5 — EMAIL -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number purple">5</div>
+      <div>
+        <div class="phase-title">Set up email alerts with Resend</div>
+        <div class="phase-subtitle">The service that sends the incident emails. About 10 minutes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 5.1</div>
+      <h3>Create a Resend account</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>Go to <strong>resend.com</strong> and sign up for a free account.</p>
+      </div>
+      <a class="link-btn" href="https://resend.com/signup" target="_blank">↗ resend.com/signup</a>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 5.2</div>
+      <h3>Add your sending domain (or skip for testing)</h3>
+      <p>For alerts to come from <em>alerts@yourdomain.com</em> you need to verify your domain. If you're just testing, skip to Step 5.3 — Resend lets you send from their domain for free.</p>
+      <div class="action">
+        <div class="action-label">IF YOU HAVE A DOMAIN (e.g. ecommpulse.io)</div>
+        <p>
+          1. In Resend dashboard, click <strong>Domains</strong> → <strong>Add Domain</strong><br>
+          2. Type your domain name and click <strong>Add</strong><br>
+          3. Resend will show you DNS records to add<br>
+          4. Log into wherever you bought your domain (GoDaddy, Namecheap, Cloudflare, etc.) and add those exact DNS records<br>
+          5. Come back to Resend and click <strong>Verify</strong> — can take up to 24 hours but usually under 30 minutes
+        </p>
+      </div>
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <p>No domain yet? Skip this step. In the code file <strong>lib/email.js</strong>, the FROM address is already set to use Resend's test domain. Alerts will still send — they'll just come from <em>alerts@resend.dev</em> for now.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 5.3</div>
+      <h3>Get your Resend API key</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. In Resend dashboard, click <strong>API Keys</strong> in the left sidebar<br>
+          2. Click <strong>Create API Key</strong><br>
+          3. Name it <strong>ecommpulse</strong><br>
+          4. Leave permissions as <strong>Full Access</strong><br>
+          5. Click <strong>Add</strong><br>
+          6. <strong>Copy the key that appears</strong> — it starts with <strong>re_</strong>. You'll only see it once.
+        </p>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p>Save this key in a note on your phone or computer right now. Resend only shows it once.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 6 — ANTHROPIC KEY -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number yellow">6</div>
+      <div>
+        <div class="phase-title">Get your Anthropic API key</div>
+        <div class="phase-subtitle">This is what powers the AI scanning. About 5 minutes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 6.1</div>
+      <h3>Create an Anthropic account and get a key</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. Go to <strong>console.anthropic.com</strong> and sign up<br>
+          2. You'll need to add a credit card (billing is pay-per-use — see cost table below)<br>
+          3. Click <strong>API Keys</strong> in the left sidebar<br>
+          4. Click <strong>Create Key</strong><br>
+          5. Name it <strong>ecommpulse</strong><br>
+          6. <strong>Copy the key</strong> — it starts with <strong>sk-ant-</strong>
+        </p>
+      </div>
+      <a class="link-btn" href="https://console.anthropic.com" target="_blank">↗ console.anthropic.com</a>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p>Save this key too. Set a spend limit in Anthropic's billing settings — $50/day is a safe starting cap so there are no surprise bills.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- PHASE 7 — CONNECT EVERYTHING -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number teal">7</div>
+      <div>
+        <div class="phase-title">Connect everything with environment variables</div>
+        <div class="phase-subtitle">Paste your keys into Vercel. This is the final step. About 10 minutes.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 7.1</div>
+      <h3>Generate a cron secret (a private password for your scanner)</h3>
+      <p>This is a random string that protects your scan endpoint so random people on the internet can't trigger it.</p>
+      <div class="action">
+        <div class="action-label">WHAT TO DO — MAC</div>
+        <p>Open Terminal and paste this, then press Enter:</p>
+      </div>
+      <div class="code-box">openssl rand -base64 32</div>
+      <div class="action" style="margin-top:8px;">
+        <div class="action-label">WHAT TO DO — WINDOWS</div>
+        <p>Open PowerShell and paste this:</p>
+      </div>
+      <div class="code-box">[Convert]::ToBase64String((1..32 | ForEach-Object { [byte](Get-Random -Max 256) }))</div>
+      <p style="margin-top:12px; font-size:13px; color:#444;">It'll print a random string like <strong>K3xP9mQ2rL8nW5...</strong> — copy that. This is your CRON_SECRET.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 7.2</div>
+      <h3>Add all keys to Vercel</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. In your Vercel project, click <strong>Settings</strong> (top tab)<br>
+          2. Click <strong>Environment Variables</strong> in the left sidebar<br>
+          3. Add each of the following one at a time — click <strong>Add New</strong>, type the name exactly as shown, paste the value, click <strong>Save</strong>
+        </p>
+      </div>
+
+      <table style="width:100%;margin-top:14px;border-collapse:collapse;font-size:12px;">
+        <tr style="border-bottom:1px solid #141414;">
+          <th style="text-align:left;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#333;letter-spacing:0.1em;">VARIABLE NAME</th>
+          <th style="text-align:left;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#333;letter-spacing:0.1em;">VALUE</th>
+        </tr>
+        <tr style="border-bottom:1px solid #0E0E0E;">
+          <td style="padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FF6666;">ANTHROPIC_API_KEY</td>
+          <td style="padding:10px 12px;font-size:12px;color:#666;">Your key starting with sk-ant-</td>
+        </tr>
+        <tr style="border-bottom:1px solid #0E0E0E;">
+          <td style="padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FF6666;">RESEND_API_KEY</td>
+          <td style="padding:10px 12px;font-size:12px;color:#666;">Your key starting with re_</td>
+        </tr>
+        <tr style="border-bottom:1px solid #0E0E0E;">
+          <td style="padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FF6666;">CRON_SECRET</td>
+          <td style="padding:10px 12px;font-size:12px;color:#666;">The random string you generated above</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FF6666;">NEXT_PUBLIC_APP_URL</td>
+          <td style="padding:10px 12px;font-size:12px;color:#666;">Your Vercel URL e.g. https://ecommpulse.vercel.app</td>
+        </tr>
+      </table>
+
+      <div class="callout tip" style="margin-top:14px;">
+        <span class="callout-icon">✅</span>
+        <p>KV variables (KV_URL, KV_REST_API_URL, etc.) were added automatically in Phase 4 when you connected the database. You don't need to add those.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 7.3</div>
+      <h3>Redeploy so the new variables take effect</h3>
+      <div class="action">
+        <div class="action-label">WHAT TO DO</div>
+        <p>
+          1. In Vercel, click the <strong>Deployments</strong> tab<br>
+          2. Find the most recent deployment (top of the list)<br>
+          3. Click the three dots <strong>···</strong> to the right of it<br>
+          4. Click <strong>Redeploy</strong> → <strong>Redeploy</strong> again to confirm
+        </p>
+      </div>
+      <p style="margin-top:12px; font-size:13px; color:#555;">Takes about 60 seconds. When it shows a green ✓ your site is live with all the environment variables active.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-label">STEP 7.4</div>
+      <h3>Test that everything works</h3>
+      <p>Trigger a scan manually to confirm all four services are connected correctly.</p>
+      <div class="action">
+        <div class="action-label">WHAT TO DO — PASTE INTO TERMINAL</div>
+        <p>Replace both placeholders with your actual values:</p>
+      </div>
+      <div class="code-box">
+        curl -X POST https://<span class="highlight">YOUR-APP.vercel.app</span>/api/cron/scan \<br>
+        &nbsp;&nbsp;-H "Authorization: Bearer <span class="highlight">YOUR-CRON-SECRET</span>"
+      </div>
+      <div class="callout tip">
+        <span class="callout-icon">✅</span>
+        <p>A working response looks like:<br><br>
+        <code style="font-size:11px;color:#555;">{"ok":true,"incidentsFound":3,"alertsSent":0,"durationMs":8420}</code><br><br>
+        If you see that — you're live. The cron will now run automatically every 15 minutes without you doing anything.</p>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">❌</span>
+        <p>If you get <strong>"Unauthorized"</strong> — double-check the CRON_SECRET in Vercel matches exactly what you pasted in the curl command. No extra spaces.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- COSTS -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number red">$</div>
+      <div>
+        <div class="phase-title">What this costs per month</div>
+        <div class="phase-subtitle">Based on 15-minute scans and ~500 subscribers</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <table class="costs">
+        <tr>
+          <th>SERVICE</th>
+          <th>FREE TIER</th>
+          <th>WHAT YOU'LL PAY</th>
+        </tr>
+        <tr>
+          <td>Vercel Pro</td>
+          <td class="free">—</td>
+          <td class="paid">$20/mo (needed for cron)</td>
+        </tr>
+        <tr>
+          <td>Anthropic Claude</td>
+          <td class="free">Pay per use</td>
+          <td class="paid">~$200–600/mo at 15-min intervals. Start at 30-min to keep it ~$100–300.</td>
+        </tr>
+        <tr>
+          <td>Resend</td>
+          <td class="free">3,000 emails/mo free</td>
+          <td class="paid">$20/mo for up to 50,000 emails</td>
+        </tr>
+        <tr>
+          <td>Vercel KV</td>
+          <td class="free">30k requests/mo free</td>
+          <td class="paid">Likely stays free</td>
+        </tr>
+      </table>
+      <div class="callout tip" style="margin-top:16px;">
+        <span class="callout-icon">💡</span>
+        <p>To keep Claude API costs down, open <strong>vercel.json</strong> and change <code>"*/15 * * * *"</code> to <code>"*/30 * * * *"</code> for 30-minute scans. Still way faster than any brand figuring it out on their own. Redeploy after changing it.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- FINAL CHECKLIST -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-number green">✓</div>
+      <div>
+        <div class="phase-title">Final checklist</div>
+        <div class="phase-subtitle">Make sure you've done everything</div>
+      </div>
+    </div>
+    <div class="step">
+      <ul class="checklist">
+        <li><div class="check"></div>Node.js installed on my computer</li>
+        <li><div class="check"></div>Project files in a folder called ecommpulse</li>
+        <li><div class="check"></div>npm install ran successfully</li>
+        <li><div class="check"></div>GitHub account created, repo created, files pushed</li>
+        <li><div class="check"></div>Vercel account created and upgraded to Pro</li>
+        <li><div class="check"></div>Project deployed on Vercel</li>
+        <li><div class="check"></div>Vercel KV database created and connected to project</li>
+        <li><div class="check"></div>Resend account created, API key copied</li>
+        <li><div class="check"></div>Anthropic account created, API key copied, spend limit set</li>
+        <li><div class="check"></div>CRON_SECRET generated and saved</li>
+        <li><div class="check"></div>All 4 environment variables added to Vercel</li>
+        <li><div class="check"></div>Project redeployed</li>
+        <li><div class="check"></div>Manual test scan returned {"ok":true}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-box">
+    <div style="font-size:36px;margin-bottom:16px;">🚀</div>
+    <h2>You're live.</h2>
+    <p>EcommPulse is now scanning ecommerce platforms every 15 minutes, automatically. The moment something breaks, subscribers get an email before they lose a dollar.</p>
+    <a class="link-btn primary" href="#" style="display:inline-block;margin-top:8px;">Open your dashboard →</a>
+  </div>
+
+  <div style="text-align:center;margin-top:48px;">
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#1E1E1E;letter-spacing:0.1em;">ECOMMPULSE · DEPLOYMENT GUIDE</p>
+  </div>
+
+</div>
+</body>
+</html>
