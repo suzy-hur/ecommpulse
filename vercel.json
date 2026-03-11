@@ -1,0 +1,19 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/scan",
+      "schedule": "*/15 * * * *"
+    }
+  ],
+  "functions": {
+    "api/cron/scan.js": {
+      "maxDuration": 60
+    },
+    "api/subscribe.js": {
+      "maxDuration": 10
+    },
+    "api/scan.js": {
+      "maxDuration": 10
+    }
+  }
+}
